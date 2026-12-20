@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://gasolinalog.infinityfreeapp.com/api/:path*"
+      "destination": "https://moring-krystel-jean-final.onrender.com/api/:path*"
     },
     {
       "source": "/((?!api/).*)",
