@@ -1,6 +1,6 @@
 
 const API_BASE_URL =
-  'https://3a-moring-dev.aws-deployhost.online/api'
+  'https://gasolinalog.infinityfreeapp.com/api'
 
 async function request(path, options = {}) {
   const res = await fetch(`${API_BASE_URL}/${path}`, {
