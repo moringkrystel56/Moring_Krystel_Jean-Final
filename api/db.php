@@ -10,6 +10,17 @@
 declare(strict_types=1);
 
 function load_config(): array {
+    // Hosted setup (Render): settings come from environment variables
+    if (getenv('DB_HOST')) {
+        return [
+            'db_host' => getenv('DB_HOST'),
+            'db_port' => getenv('DB_PORT') ?: '3306',
+            'db_name' => getenv('DB_NAME'),
+            'db_user' => getenv('DB_USER'),
+            'db_pass' => getenv('DB_PASS') ?: '',
+            'db_ssl'  => getenv('DB_SSL') === '1',
+        ];
+    }
     $server = __DIR__ . '/../../config.php';
     if (is_file($server)) return require $server;
     $local = __DIR__ . '/config.local.php';
@@ -21,10 +32,14 @@ function db(): PDO {
     static $pdo = null;
     if ($pdo) return $pdo;
     $c = load_config();
+    $port = $c['db_port'] ?? '3306';
+    $options = [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC];
+    if (!empty($c['db_ssl'])) {
+        $options[PDO::MYSQL_ATTR_SSL_CA] = '/etc/ssl/certs/ca-certificates.crt';
+    }
     $pdo = new PDO(
-        "mysql:host={$c['db_host']};dbname={$c['db_name']};charset=utf8mb4",
-        $c['db_user'], $c['db_pass'],
-        [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC]
+        "mysql:host={$c['db_host']};port={$port};dbname={$c['db_name']};charset=utf8mb4",
+        $c['db_user'], $c['db_pass'], $options
     );
     return $pdo;
 }
