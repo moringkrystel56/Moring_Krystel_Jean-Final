@@ -1,4 +1,3 @@
-
 <?php
 // GasolinaLog business rules helper
 require_once __DIR__ . '/_db.php';

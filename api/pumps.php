@@ -1,4 +1,3 @@
-
 <?php
 // GasolinaLog Pump Management API
 
