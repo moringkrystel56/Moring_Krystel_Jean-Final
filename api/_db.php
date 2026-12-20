@@ -1,4 +1,3 @@
-
 <?php
 // GasolinaLog database helper
 // Reuses the existing database connection functions.

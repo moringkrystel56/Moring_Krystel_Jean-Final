@@ -1,4 +1,3 @@
-
 <?php
 // GasolinaLog login and user session API
 

@@ -1,4 +1,3 @@
-
 <?php
 // GasolinaLog authentication helper
 require_once __DIR__ . '/_db.php';

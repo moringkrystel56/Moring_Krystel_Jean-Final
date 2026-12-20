@@ -1,4 +1,3 @@
-
 <?php
 require_once __DIR__ . '/_auth.php';
 require_once __DIR__ . '/_rules.php';
@@ -202,13 +201,13 @@ switch ($method) {
         // belonging to this shift.
         $stmt = db()->prepare("
             SELECT COALESCE(
-                SUM(m.liters_sold * p.price),
+                (m.liters_sold * p.price),
                 0
             ) AS total_expected_sales
             FROM meter_readings m
             JOIN pumps p ON p.id = m.pump_id
             WHERE m.shift_id = ?
-              AND m.closing_reading IS NOT NULL
+            AND m.closing_reading IS NOT NULL
         ");
 
         $stmt->execute([$reading['shift_id']]);
