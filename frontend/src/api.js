@@ -1,6 +1,5 @@
 
-const API_BASE_URL =
-  'https://gasolinalog.infinityfreeapp.com/api'
+const API_BASE_URL = '/api'
 
 async function request(path, options = {}) {
   const res = await fetch(`${API_BASE_URL}/${path}`, {
